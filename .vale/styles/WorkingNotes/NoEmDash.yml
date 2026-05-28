@@ -1,0 +1,7 @@
+extends: existence
+message: "Avoid em dashes (—) in prose; prefer '-' or rephrase."
+level: error
+scope: text
+nonword: true
+tokens:
+  - "—"

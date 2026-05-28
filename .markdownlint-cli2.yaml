@@ -1,0 +1,9 @@
+globs:
+  - "**/*.md"
+ignores:
+  - ".git/"
+  - "node_modules/"
+config:
+  MD013: false # Wrapping should be flexible.
+  MD041:
+    front_matter_title: "title" # Allow YAML front matter when it includes a title.

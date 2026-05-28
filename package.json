@@ -1,0 +1,11 @@
+{
+  "name": "duckdb-sandbox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-data.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

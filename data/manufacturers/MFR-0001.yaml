@@ -1,0 +1,7 @@
+id: MFR-0001
+name: Texas Instruments
+country: US
+status: approved
+qualification_standards:
+  - AEC-Q100
+  - ISO 9001:2015

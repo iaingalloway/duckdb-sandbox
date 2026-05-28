@@ -1,0 +1,6 @@
+id: MFR-0010
+name: TDK Corporation
+country: JP
+status: approved
+qualification_standards:
+  - MIL-PRF-39014

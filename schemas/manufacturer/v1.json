@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manufacturer",
+  "description": "An approved or candidate component manufacturer.",
+  "type": "object",
+  "required": ["id", "name", "country", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique short identifier, e.g. MFR-0001.",
+      "pattern": "^MFR-[0-9]{4}$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Legal trading name of the manufacturer."
+    },
+    "country": {
+      "$ref": "../refs/iso3166-alpha2.json",
+      "description": "ISO 3166-1 alpha-2 country code."
+    },
+    "status": {
+      "type": "string",
+      "description": "Approval status of the manufacturer.",
+      "enum": ["approved", "conditional", "suspended", "removed"]
+    },
+    "qualification_standards": {
+      "type": "array",
+      "description": "Qualification standards the manufacturer has demonstrated compliance with.",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

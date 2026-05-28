@@ -1,0 +1,7 @@
+id: MFR-0007
+name: Molex
+country: US
+status: approved
+qualification_standards:
+  - AEC-Q200
+  - ISO 9001:2015

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Category",
+  "description": "A part category, organised as a two-level hierarchy of family and subcategory.",
+  "type": "object",
+  "required": ["id", "family", "subcategory"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique short identifier, e.g. CAT-0001.",
+      "pattern": "^CAT-[0-9]{4}$"
+    },
+    "family": {
+      "type": "string",
+      "description": "Top-level category family.",
+      "enum": ["Passive", "Active", "Interconnect", "Electromechanical", "Mechanical", "Power"]
+    },
+    "subcategory": {
+      "type": "string",
+      "description": "Subcategory within the family.",
+      "enum": [
+        "Capacitor",
+        "Resistor",
+        "Inductor",
+        "Filter",
+        "IC - Logic",
+        "IC - Memory",
+        "IC - Microcontroller",
+        "IC - FPGA",
+        "IC - Analogue",
+        "Transistor",
+        "Diode",
+        "Connector",
+        "Cable",
+        "PCB Header",
+        "Relay",
+        "Switch",
+        "Fuse",
+        "Fastener",
+        "Heatsink",
+        "Bracket",
+        "Regulator",
+        "DC-DC Converter",
+        "Battery"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional clarifying description of the subcategory."
+    }
+  }
+}

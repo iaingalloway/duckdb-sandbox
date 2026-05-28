@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "DavidAnson.vscode-markdownlint",
+    "errata-ai.vale-server",
+    "golang.Go",
+    "redhat.vscode-yaml"
+  ]
+}

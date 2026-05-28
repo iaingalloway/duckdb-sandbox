@@ -1,0 +1,22 @@
+_duckdb := "duckdb -init queries/_init.sql"
+_ps := "queries/prepared-statements"
+
+[group('check')]
+check-integrity:
+  @{{_duckdb}} -f queries/integrity/check-foreign-keys.sql
+
+[group('query')]
+query file *args:
+  @{{_duckdb}} -f queries/{{file}}.sql {{args}}
+
+[group('query')]
+approved-parts-by-manufacturer manufacturer:
+  @{{_duckdb}} -f {{_ps}}/approved-parts-by-manufacturer.sql -c "EXECUTE approved_parts_by_manufacturer('{{manufacturer}}')"
+
+[group('query')]
+approved-parts-by-manufacturer-and-subcategory manufacturer subcategory:
+  @{{_duckdb}} -f {{_ps}}/approved-parts-by-manufacturer-and-subcategory.sql -c "EXECUTE approved_parts_by_manufacturer_and_subcategory('{{manufacturer}}', '{{subcategory}}')"
+
+[group('query')]
+parts-due-for-review-this-month owner:
+  @{{_duckdb}} -f {{_ps}}/reviews-due-this-month.sql -c "EXECUTE parts_due_for_review_this_month('{{owner}}')"

@@ -1,0 +1,13 @@
+{
+  "yaml.schemas": {
+    "./schemas/part/v1.json": [
+      "data/parts/**/*.md"
+    ],
+    "./schemas/manufacturer/v1.json": [
+      "data/manufacturers/**/*.yaml"
+    ],
+    "./schemas/category/v1.json": [
+      "data/categories/**/*.yaml"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+id: MFR-0004
+name: STMicroelectronics
+country: CH
+status: approved
+qualification_standards:
+  - MIL-PRF-39014
+  - MIL-PRF-55365
+  - MIL-PRF-49470

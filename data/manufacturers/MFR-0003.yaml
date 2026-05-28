@@ -1,0 +1,7 @@
+id: MFR-0003
+name: Vishay Intertechnology
+country: US
+status: approved
+qualification_standards:
+  - MIL-PRF-39014
+  - AS9100D

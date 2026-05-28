@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Part",
+  "description": "An entry on the Approved Parts List.",
+  "type": "object",
+  "required": ["id", "part_number", "description", "category_id", "manufacturer_id", "status", "owner"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique short identifier, e.g. PART-0001.",
+      "pattern": "^PART-[0-9]{4}$"
+    },
+    "part_number": {
+      "type": "string",
+      "description": "Manufacturer part number, exactly as printed on the component or datasheet."
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the part."
+    },
+    "category_id": {
+      "type": "string",
+      "description": "Reference to a Category id.",
+      "pattern": "^CAT-[0-9]{4}$"
+    },
+    "manufacturer_id": {
+      "type": "string",
+      "description": "Reference to a Manufacturer id.",
+      "pattern": "^MFR-[0-9]{4}$"
+    },
+    "status": {
+      "type": "string",
+      "description": "Approval status of the part.",
+      "enum": ["draft", "approved", "superseded", "obsolete"]
+    },
+    "superseded_by": {
+      "type": "string",
+      "description": "If status is superseded, the id of the replacing part.",
+      "pattern": "^PART-[0-9]{4}$"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Name or role of the engineer responsible for this entry."
+    },
+    "approved_date": {
+      "type": "string",
+      "description": "ISO 8601 date on which the part was last approved.",
+      "format": "date"
+    },
+    "review_date": {
+      "type": "string",
+      "description": "ISO 8601 date by which the entry must be reviewed.",
+      "format": "date"
+    },
+    "datasheet_url": {
+      "type": "string",
+      "description": "URL to the manufacturer datasheet.",
+      "format": "uri"
+    },
+    "compliance": {
+      "type": "object",
+      "description": "Regulatory compliance flags.",
+      "additionalProperties": false,
+      "properties": {
+        "rohs": {
+          "type": "boolean",
+          "description": "RoHS compliant."
+        },
+        "reach": {
+          "type": "boolean",
+          "description": "REACH compliant."
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": { "status": { "const": "superseded" } }
+  },
+  "then": {
+    "required": ["superseded_by"]
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "enum": ["approved", "superseded", "obsolete"] } }
+      },
+      "then": {
+        "required": ["approved_date"]
+      }
+    }
+  ]
+}

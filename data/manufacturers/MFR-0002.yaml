@@ -1,0 +1,7 @@
+id: MFR-0002
+name: Murata Manufacturing
+country: JP
+status: approved
+qualification_standards:
+  - IATF 16949
+  - MIL-PRF-39014
